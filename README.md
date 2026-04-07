@@ -36,7 +36,7 @@ This project is a backend system developed using Spring Boot to manage financial
 ## ⚙️ Setup Instructions
 
 1. Clone the repository
-   git clone 
+   git clone https://github.com/Shaik-mahammed/finance-Data-processing.git
 
 2. Navigate to the project folder
    cd finance-dashboard
