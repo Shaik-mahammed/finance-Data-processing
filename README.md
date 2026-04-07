@@ -1,102 +1,112 @@
-📌 1. Project Title
-# Finance Dashboard System
+# 📌 Finance Dashboard Backend System
 
-📌 2. Description
-A backend system built using Spring Boot for managing financial records, user roles, and dashboard analytics.
-The system supports role-based access control, financial transaction management, and summary insights like total income, expenses, and trends.
+## 📖 Description
 
-📌 3. 🚀 Features
+This project is a backend system developed using Spring Boot to manage financial records and user roles with role-based access control. It provides REST APIs for handling financial transactions and generating dashboard insights such as total income, expenses, and net balance.
+
+---
+
 ## 🚀 Features
 
-- User Management (Admin, Analyst, Viewer)
-- Role-Based Access Control (RBAC)
-- Financial Records CRUD (Income / Expense)
-- Dashboard APIs (Summary, Category, Monthly trends)
-- Input Validation & Error Handling
-- Swagger API Documentation
-- Spring Security (Basic Auth)
-- 
-📌 4. 🛠 Tech Stack
+* User Management (Admin, Analyst, Viewer)
+* Role-Based Access Control (RBAC)
+* Financial Records CRUD (Create, Read, Update, Delete)
+* Filtering records by type and category
+* Dashboard APIs:
+
+  * Total Income
+  * Total Expenses
+  * Net Balance
+  * Category-wise summary
+  * Recent transactions
+* Input Validation and Error Handling
+
+---
+
 ## 🛠 Tech Stack
 
-- Java 17
-- Spring Boot
-- Spring Security
-- Spring Data JPA
-- MySQL (Railway Cloud DB)
-- Swagger (OpenAPI)
+* Java 17
+* Spring Boot
+* Spring Data JPA
+* MySQL
+* Maven
 
-📌 5. ⚙️ Setup Instructions
+---
+
 ## ⚙️ Setup Instructions
 
-### 1. Clone the repository
-git clone https://github.com/rohan7624/finance-dashboard-system.git
+1. Clone the repository
+   git clone 
 
-### 2. Navigate to project
-cd finance-dashboard-system
+2. Navigate to the project folder
+   cd finance-dashboard
 
-### 3. Configure database
-Update application.properties:
+3. Configure MySQL database in `application.properties`
 
-spring.datasource.url=YOUR_DB_URL
-spring.datasource.username=YOUR_USERNAME
-spring.datasource.password=YOUR_PASSWORD
+   spring.datasource.url=jdbc:mysql://localhost:3306/finance_db
+   spring.datasource.username=root
+   spring.datasource.password=your_password
 
-### 4. Run the application
-mvn spring-boot:run
+4. Run the application
+   mvn spring-boot:run
 
-📌 6. 🔗 API Documentation
-## 🔗 API Documentation
+---
 
-Swagger UI:
-https://finance-dashboard-system-production-f621.up.railway.app/swagger-ui/index.html#/
-
-📌 7. 📊 API Overview
 ## 📊 API Overview
 
-### Authentication
-- Basic Auth (username & password)
+### 👤 User APIs
 
-### Key Endpoints
+* POST /users → Create user
+* GET /users → Get all users
+* PUT /users/{id} → Update user
+* DELETE /users/{id} → Delete user
 
-#### Users
-- POST /users → Create user (Admin)
+---
 
-#### Records
-- POST /records → Create record
-- GET /records → Get all records
-- PUT /records/{id} → Update record
-- DELETE /records/{id} → Delete record
+### 💰 Financial Record APIs
 
-#### Dashboard
-- GET /dashboard/summary → Income, Expense, Balance
-- GET /dashboard/category → Category-wise summary
-- GET /dashboard/monthly → Monthly trends
-- 
-📌 8. 🔐 Role-Based Access
+* POST /records → Create record
+* GET /records → Get all records
+* PUT /records/{id} → Update record
+* DELETE /records/{id} → Delete record
+* GET /records/filter → Filter records
+
+---
+
+### 📊 Dashboard APIs
+
+* GET /dashboard/summary → Total income, expense, balance
+* GET /dashboard/category-summary → Category-wise totals
+* GET /dashboard/recent → Recent transactions
+
+---
+
 ## 🔐 Role-Based Access
 
-- Viewer → Read-only access
-- Analyst → Read + analytics
-- Admin → Full access (CRUD + user management)
-- 
-📌 9. ⚠️ Assumptions
-## ⚠️ Assumptions
+* Viewer → Read-only access
+* Analyst → Read access + dashboard insights
+* Admin → Full access (CRUD operations + user management)
 
-- Users are pre-created or managed by Admin
-- Financial records are simple transactions (no currency conversion)
-- Basic authentication is used for simplicity
-- 
-📌 10. ⚖️ Trade-offs
+---
+
+## ⚠️ Notes
+
+* Swagger API documentation is not included.
+* Live deployment is not provided; the project runs locally.
+* APIs can be tested using Postman.
+
+---
+
 ## ⚖️ Trade-offs
 
-- Used Basic Auth instead of JWT for simplicity
-- No pagination implemented for records (can be added)
-- Limited validation rules for faster development
-- 
-📌 11. 🚀 Future Improvements
+* Basic implementation focused on core backend functionality
+* Pagination and advanced security (JWT) are not implemented
+
+---
+
 ## 🚀 Future Improvements
 
-- JWT Authentication
-- Pagination & Sorting
-- Advanced analytics (charts)
+* Add Swagger documentation
+* Implement JWT authentication
+* Add pagination and sorting
+* Deploy application to cloud
